@@ -231,7 +231,7 @@ input[type="date"].input { padding: 0 8px 0 16px; }
 .active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
 /* Нижняя навигация: плавающий стеклянный остров, активная вкладка раскрывается пилюлей с названием */
-#nav { position: fixed; left: 50%; bottom: 4px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 488px; display: flex; align-items: center; justify-content: center; gap: 2px; background: var(--surface); border: 1px solid var(--glass-line); border-radius: 999px; box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight); padding: 4px; z-index: 30; }
+#nav { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 488px; display: flex; align-items: center; justify-content: center; gap: 2px; background: var(--surface); border: 1px solid var(--glass-line); border-radius: 999px; box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight); padding: 4px; z-index: 30; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   #nav { background: rgba(255, 255, 255, .36); border-color: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
   :root[data-theme="dark"] #nav { background: rgba(26, 32, 30, .50); border-color: rgba(255, 255, 255, .22); }
@@ -271,7 +271,7 @@ input[type="date"].input { padding: 0 8px 0 16px; }
   .sheet.sheet-op { height: min(840px, 88dvh); max-height: 88dvh; border-radius: var(--radius); }
 }
 body.op-sheet-open #nav { z-index: 60; }
-.overlay.op-overlay { align-items: stretch; padding: calc(8px + env(safe-area-inset-top)) 16px 74px; background: rgba(10, 13, 12, .38); }
+.overlay.op-overlay { align-items: stretch; padding: calc(8px + env(safe-area-inset-top)) 16px 80px; background: rgba(10, 13, 12, .38); }
 .sheet.sheet-op { width: 100%; height: 100%; max-height: none; border-radius: var(--radius); }
 .sheet-op .sheet-head { padding: 16px 8px 4px 20px; }
 .sheet-op .op-scroll { padding: 4px 16px 12px; }
@@ -527,7 +527,7 @@ body.sheet-open #toasts { bottom: auto; top: calc(16px + env(safe-area-inset-top
 'use strict';
 /* ======================= Константы и значки ======================= */
 const APP_ID = 'family-budget';
-const APP_VERSION = '1.0.3';
+const APP_VERSION = '1.0.4';
 const VERSION = 1;
 const STORAGE_KEY = 'family-budget:v1';
 
