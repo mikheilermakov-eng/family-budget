@@ -270,7 +270,19 @@ input[type="date"].input { padding: 0 8px 0 16px; }
   .sheet { border-radius: var(--radius); max-height: 88dvh; }
   .sheet.sheet-op { height: min(840px, 88dvh); max-height: 88dvh; border-radius: var(--radius); }
 }
-.sheet.sheet-op { height: 100vh; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+body.op-sheet-open #nav { z-index: 60; }
+.overlay.op-overlay { align-items: stretch; padding: calc(8px + env(safe-area-inset-top)) 8px calc(82px + env(safe-area-inset-bottom)); background: rgba(10, 13, 12, .38); }
+.sheet.sheet-op { width: 100%; height: 100%; max-height: none; border-radius: var(--radius); }
+.sheet-op .sheet-head { padding: 16px 8px 4px 20px; }
+.sheet-op .op-scroll { padding: 4px 16px 12px; }
+.sheet-op .type-tab { min-height: 44px; }
+.sheet-op .op-fields { margin-top: 12px; }
+.sheet-op .cat-opt { min-height: 44px; }
+.sheet-op .op-bottom { padding: 4px 16px 16px; }
+.sheet-op .op-amount { min-height: 52px; padding: 2px 0; }
+.sheet-op .op-amount .amount-value { font-size: clamp(28px, 9vw, 38px); }
+.sheet-op .key { height: 44px; }
+.sheet-op .op-save { height: 50px; }
 .op-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1 1 auto; min-height: 0; padding: 8px 16px 16px; }
 .type-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .type-tab { min-height: 48px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 14px; padding: 8px; line-height: 1.15; }
@@ -514,7 +526,7 @@ body.sheet-open #toasts { bottom: auto; top: calc(16px + env(safe-area-inset-top
 'use strict';
 /* ======================= Константы и значки ======================= */
 const APP_ID = 'family-budget';
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const VERSION = 1;
 const STORAGE_KEY = 'family-budget:v1';
 
@@ -1976,6 +1988,8 @@ function openSheet(buildFn, extras) {
 function renderSheet() {
   const overlay = document.getElementById('overlay');
   overlay.classList.remove('op-busy');
+  overlay.classList.toggle('op-overlay', !!(sheet && sheet.kind === 'op'));
+  document.body.classList.toggle('op-sheet-open', !!(sheet && sheet.kind === 'op'));
   if (!sheet) {
     overlay.hidden = true;
     clear(overlay);
@@ -2106,7 +2120,7 @@ function renderNav() {
     for (const item of items) {
       const key = item[0];
       if (key === 'add') {
-        nav.appendChild(el('button', { type: 'button', class: 'nav-add', 'aria-label': 'Добавить операцию', dataset: { navKey: key }, on: { click: openAddOperation } }, icon('plus', 28)));
+        nav.appendChild(el('button', { type: 'button', class: 'nav-add', 'aria-label': 'Добавить операцию', dataset: { navKey: key }, on: { click: function () { if (sheet && sheet.kind === 'op') closeSheet(); else openAddOperation(); } } }, icon('plus', 28)));
       } else {
         nav.appendChild(el('button', {
           type: 'button', class: 'nav-item', 'aria-label': item[1], dataset: { navKey: key },
