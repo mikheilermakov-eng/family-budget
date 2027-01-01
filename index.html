@@ -116,8 +116,8 @@ svg { display: block; flex: none; }
 #app { max-width: 520px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top)) 16px calc(128px + env(safe-area-inset-bottom)); }
 
 /* Заголовок экрана */
-.app-header { display: flex; align-items: center; gap: 8px; padding: 8px 0 16px; min-height: 56px; }
-.app-header h1 { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.app-header { display: flex; align-items: center; gap: 8px; padding: 8px 0 16px; min-height: 56px; flex-wrap: wrap; }
+.app-header h1 { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; flex: 1 1 auto; min-width: 0; white-space: nowrap; }
 .app-header .sub { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; display: block; margin-top: 8px; }
 .header-btn { width: 48px; height: 48px; border-radius: 999px; border: none; background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .header-btn:active { background: var(--surface-2); }
@@ -125,7 +125,7 @@ svg { display: block; flex: none; }
 .period-trigger:active { background: var(--surface-2); }
 .period-trigger .pt-title { overflow-wrap: anywhere; }
 .period-trigger .pt-chev { color: var(--muted); margin-top: 4px; }
-.period-trigger.compact { font-size: 14px; font-weight: 700; letter-spacing: 0; min-height: 44px; padding: 4px 12px; background: var(--glass-bg-strong); border: 1px solid var(--glass-line); box-shadow: 0 0 0 1px var(--glass-ring); flex: none; }
+.period-trigger.compact { font-size: 14px; font-weight: 700; letter-spacing: 0; min-height: 44px; padding: 4px 12px; background: var(--glass-bg-strong); border: 1px solid var(--glass-line); box-shadow: 0 0 0 1px var(--glass-ring); flex: 1 1 100%; justify-content: center; }
 .period-trigger.compact .pt-chev { margin-top: 0; }
 .app-header h1.period-heading { display: flex; align-items: center; justify-content: center; }
 
@@ -560,7 +560,7 @@ body.sheet-open #toasts { bottom: auto; top: calc(16px + env(safe-area-inset-top
 'use strict';
 /* ======================= Константы и значки ======================= */
 const APP_ID = 'family-budget';
-const APP_VERSION = '1.0.9';
+const APP_VERSION = '1.0.10';
 const VERSION = 1;
 const STORAGE_KEY = 'family-budget:v1';
 

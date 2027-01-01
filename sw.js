@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'budget-v1.0.9';
+const CACHE_NAME = 'budget-v1.0.10';
 const ASSETS = [
   './',
   './index.html',
