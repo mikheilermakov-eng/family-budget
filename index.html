@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="theme-color" content="#f7f2ee">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -14,18 +14,18 @@
 <title>Семейный бюджет</title>
 <style>
 :root {
-  --bg: #f3f1ec;
+  --bg: #f7f2ee;
   --surface: #ffffff;
-  --surface-2: #ebe8e0;
-  --ink: #1c1b18;
-  --muted: #64615a;
-  --line: #e0dcd3;
-  --accent: #0e7c66;
+  --surface-2: #f3e7df;
+  --ink: #211417;
+  --muted: #77666a;
+  --line: #ecd8d2;
+  --accent: #d92323;
   --accent-ink: #ffffff;
-  --accent-soft: #dcefe8;
+  --accent-soft: #ffe3de;
   --shadow: 0 8px 24px rgba(28, 27, 24, .10);
-  --danger: #b3261e;
-  --line-strong: #b8b1a3;
+  --danger: #7f0d0d;
+  --line-strong: #d8b8b0;
   --glass-bg: rgba(255, 255, 255, .56);
   --glass-bg-strong: rgba(255, 255, 255, .74);
   --sheet-bg: rgba(255, 255, 255, .82);
@@ -38,21 +38,21 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #111413;
-  --surface: #1a1e1c;
-  --surface-2: #262c29;
-  --ink: #f1efe9;
-  --muted: #a3a49d;
-  --line: #2d3431;
-  --accent: #45d0b0;
-  --accent-ink: #04211b;
-  --accent-soft: #16332c;
+  --bg: #171114;
+  --surface: #2a1d21;
+  --surface-2: #38262b;
+  --ink: #ffffff;
+  --muted: #c9b8bc;
+  --line: #59313a;
+  --accent: #e02626;
+  --accent-ink: #ffffff;
+  --accent-soft: #4a2027;
   --shadow: 0 8px 24px rgba(0, 0, 0, .40);
-  --danger: #ff8f83;
-  --line-strong: #4b5550;
-  --glass-bg: rgba(26, 32, 30, .56);
-  --glass-bg-strong: rgba(26, 32, 30, .76);
-  --sheet-bg: rgba(24, 29, 27, .84);
+  --danger: #ff8a7a;
+  --line-strong: #7a4650;
+  --glass-bg: rgba(42, 29, 33, .56);
+  --glass-bg-strong: rgba(42, 29, 33, .76);
+  --sheet-bg: rgba(36, 24, 28, .86);
   --glass-line: rgba(255, 255, 255, .22);
   --glass-ring: rgba(0, 0, 0, .35);
   --glass-shadow: 0 10px 30px rgba(0, 0, 0, .48);
@@ -194,10 +194,10 @@ input[type="date"].input { padding: 0 8px 0 16px; }
 .stat.warn .stat-sub { color: var(--danger); font-weight: 600; }
 
 /* Главный экран */
-.hero-card { padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.hero-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.hero-card { padding: 16px; border-radius: var(--radius); background: linear-gradient(145deg, #e02626, #b51218); border: 1px solid #b51218; color: #fff; box-shadow: 0 12px 28px rgba(217, 35, 35, .22); }
+.hero-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.82); }
 .hero-total { font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin-top: 10px; white-space: normal; overflow-wrap: anywhere; min-height: 44px; font-variant-numeric: tabular-nums; }
-.hero-cycle { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.hero-cycle { font-size: 13px; color: rgba(255,255,255,.82); margin-top: 10px; }
 .home-stats { margin-top: 8px; }
 .home-note { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
 
@@ -231,7 +231,7 @@ input[type="date"].input { padding: 0 8px 0 16px; }
 .active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
 /* Нижняя навигация: плавающий стеклянный остров, активная вкладка раскрывается пилюлей с названием */
-#nav { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: calc(100% - 16px); max-width: 488px; display: flex; align-items: center; justify-content: center; gap: 2px; background: var(--surface); border: 1px solid var(--glass-line); border-radius: 999px; box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight); padding: 4px; z-index: 30; }
+#nav { position: fixed; left: 50%; bottom: 4px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 488px; display: flex; align-items: center; justify-content: center; gap: 2px; background: var(--surface); border: 1px solid var(--glass-line); border-radius: 999px; box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight); padding: 4px; z-index: 30; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   #nav { background: rgba(255, 255, 255, .36); border-color: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
   :root[data-theme="dark"] #nav { background: rgba(26, 32, 30, .50); border-color: rgba(255, 255, 255, .22); }
@@ -271,7 +271,7 @@ input[type="date"].input { padding: 0 8px 0 16px; }
   .sheet.sheet-op { height: min(840px, 88dvh); max-height: 88dvh; border-radius: var(--radius); }
 }
 body.op-sheet-open #nav { z-index: 60; }
-.overlay.op-overlay { align-items: stretch; padding: calc(8px + env(safe-area-inset-top)) 8px calc(82px + env(safe-area-inset-bottom)); background: rgba(10, 13, 12, .38); }
+.overlay.op-overlay { align-items: stretch; padding: calc(8px + env(safe-area-inset-top)) 16px 74px; background: rgba(10, 13, 12, .38); }
 .sheet.sheet-op { width: 100%; height: 100%; max-height: none; border-radius: var(--radius); }
 .sheet-op .sheet-head { padding: 16px 8px 4px 20px; }
 .sheet-op .op-scroll { padding: 4px 16px 12px; }
@@ -414,7 +414,8 @@ body.op-sheet-open #nav { z-index: 60; }
 .cat-icon { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .cat-icon-neutral { background: var(--surface-2); color: var(--muted); }
 .cat-strip { display: flex; flex-wrap: wrap; gap: 8px; }
-.cat-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 600; min-height: 40px; }
+.cat-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 600; min-height: 44px; text-align: left; }
+button.cat-pill:active { background: var(--accent-soft); transform: scale(.98); }
 .cat-pill .cat-icon { width: 32px; height: 32px; }
 .cat-pill.cat-tile { display: flex; flex-direction: column; align-items: stretch; gap: 2px; flex: 1 1 150px; min-width: 0; border-radius: var(--radius-sm); padding: 16px; }
 .cat-tile-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -526,7 +527,7 @@ body.sheet-open #toasts { bottom: auto; top: calc(16px + env(safe-area-inset-top
 'use strict';
 /* ======================= Константы и значки ======================= */
 const APP_ID = 'family-budget';
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 const VERSION = 1;
 const STORAGE_KEY = 'family-budget:v1';
 
@@ -682,13 +683,29 @@ function canonical(v) {
 function sameRecord(a, b) { return canonical(a) === canonical(b); }
 
 /* ======================= Деньги ======================= */
-function formatCents(cents) {
+/* Суммы хранятся в евроцентах. Валюта показа пересчитывается по ручному курсу: 1 € = курс единиц валюты. */
+const CURRENCIES = { EUR: { symbol: '€', label: 'Евро' }, RUB: { symbol: '₽', label: 'Рубли' }, USD: { symbol: '$', label: 'Доллары' } };
+function currencyCode() {
+  const c = state && state.settings ? state.settings.currency : 'EUR';
+  return CURRENCIES[c] ? c : 'EUR';
+}
+function currencyRate() {
+  const code = currencyCode();
+  if (code === 'EUR') return 1;
+  const r = state.settings.rates ? Number(state.settings.rates[code]) : 0;
+  return r > 0 ? r : (code === 'RUB' ? 90 : 1.08);
+}
+function currencySymbol() { return CURRENCIES[currencyCode()].symbol; }
+function toDisplayCents(cents) { return Math.round(cents * currencyRate()); }
+function fromDisplayCents(cents) { return Math.round(cents / currencyRate()); }
+function formatCents(baseCents) {
+  const cents = toDisplayCents(baseCents);
   const neg = cents < 0;
   const abs = Math.abs(cents);
   const whole = Math.floor(abs / 100);
   const frac = abs % 100;
   const s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  return (neg ? '−' : '') + s + ',' + String(frac).padStart(2, '0') + ' €';
+  return (neg ? '−' : '') + s + ',' + String(frac).padStart(2, '0') + ' ' + currencySymbol();
 }
 function formatSigned(cents) {
   if (cents > 0) return '+' + formatCents(cents);
@@ -744,7 +761,7 @@ function parseAmountInput(raw, opts) {
   const fracPart = parts[1] || '';
   if (intPart.length > 9) return { ok: false, error: 'Слишком большая сумма.' };
   const cents = parseInt(intPart, 10) * 100 + parseInt((fracPart + '00').slice(0, 2), 10);
-  return { ok: true, cents: neg ? -cents : cents };
+  return { ok: true, cents: fromDisplayCents(neg ? -cents : cents) };
 }
 /* Строка цифровой клавиатуры ("1250,5") в центы. */
 function keypadToCents(str) {
@@ -752,9 +769,10 @@ function keypadToCents(str) {
   const parts = str.split(',');
   const intPart = parts[0] || '0';
   const fracPart = parts[1] || '';
-  return parseInt(intPart, 10) * 100 + parseInt((fracPart + '00').slice(0, 2), 10);
+  return fromDisplayCents(parseInt(intPart, 10) * 100 + parseInt((fracPart + '00').slice(0, 2), 10));
 }
-function centsToKeypad(cents) {
+function centsToKeypad(baseCents) {
+  const cents = toDisplayCents(baseCents);
   const abs = Math.abs(cents);
   const whole = Math.floor(abs / 100);
   const frac = abs % 100;
@@ -1011,7 +1029,7 @@ function defaultState() {
     debts: [],
     recurring: [],
     categories: defaultCategories(),
-    settings: { members: defaultMembers(), theme: 'system', cycleStartDay: 1, limits: defaultLimits(), limitPeriod: 'day', debtsEnabled: false, cashEnabled: false, savingsGoalCents: 0 },
+    settings: { members: defaultMembers(), theme: 'system', cycleStartDay: 1, limits: defaultLimits(), limitPeriod: 'day', debtsEnabled: false, cashEnabled: false, savingsGoalCents: 0, currency: 'EUR', rates: { RUB: 90, USD: 1.08 } },
     meta: { lastWalletId: 'w_card_p1', lastPersonId: 'p1', lastExpenseCategory: 'groceries' }
   };
 }
@@ -1315,7 +1333,22 @@ function normSettings(s) {
     if (!Number.isSafeInteger(s.savingsGoalCents) || s.savingsGoalCents < 0) return { error: 'цель запаса должна быть целым числом центов не меньше нуля' };
     savingsGoalCents = s.savingsGoalCents;
   }
-  return { value: { members: [byId.p1, byId.p2], theme: s.theme, cycleStartDay: cycleStartDay, limits: limits, limitPeriod: limitPeriod, debtsEnabled: debtsEnabled, cashEnabled: cashEnabled, savingsGoalCents: savingsGoalCents } };
+  let currency = 'EUR';
+  if (s.currency != null) {
+    if (!CURRENCIES[s.currency]) return { error: 'валюта должна быть EUR, RUB или USD' };
+    currency = s.currency;
+  }
+  const rates = { RUB: 90, USD: 1.08 };
+  if (s.rates != null) {
+    if (!isPlainObject(s.rates)) return { error: 'курсы валют должны быть объектом' };
+    for (const code of ['RUB', 'USD']) {
+      const v = s.rates[code];
+      if (v == null) continue;
+      if (typeof v !== 'number' || !isFinite(v) || v <= 0 || v > 100000) return { error: 'курс ' + code + ' должен быть положительным числом' };
+      rates[code] = v;
+    }
+  }
+  return { value: { members: [byId.p1, byId.p2], theme: s.theme, cycleStartDay: cycleStartDay, limits: limits, limitPeriod: limitPeriod, debtsEnabled: debtsEnabled, cashEnabled: cashEnabled, savingsGoalCents: savingsGoalCents, currency: currency, rates: rates } };
 }
 function normCategoryRecord(c) {
   if (!isPlainObject(c)) return { error: 'ожидается объект' };
@@ -2488,15 +2521,15 @@ function categorySection(kind, intro) {
     ),
     list.length
       ? el('div', { class: 'cat-strip' }, list.map(function (c, i) {
-          const attrs = { class: 'cat-pill' + (intro ? ' cat-intro' : '') };
+          const attrs = { type: 'button', class: 'cat-pill' + (intro ? ' cat-intro' : ''), 'aria-label': (kind === 'income' ? 'Добавить доход: ' : 'Добавить расход: ') + c.label, on: { click: function () { openAddOperation({ type: kind, category: c.id }); } } };
           if (intro) attrs.style = { animationDelay: (i * 36) + 'ms' };
           const limitCents = kind === 'expense' ? (c.limitCents || 0) : 0;
-          if (limitCents <= 0) return el('span', attrs, categoryIconNode(c, 18), el('span', { text: c.label }));
+          if (limitCents <= 0) return el('button', attrs, categoryIconNode(c, 18), el('span', { text: c.label }));
           const spent = categoryMonthSpent(state, c.id, todayISO());
           const over = spent > limitCents;
           const pct = Math.max(0, Math.min(100, Math.round(spent * 100 / limitCents)));
           attrs.class += ' cat-tile' + (over ? ' over' : '');
-          return el('div', attrs,
+          return el('button', attrs,
             el('div', { class: 'cat-tile-head' }, categoryIconNode(c, 18), el('span', { class: 'cat-tile-name', text: c.label })),
             el('div', { class: 'cat-tile-spent num', text: 'Потрачено ' + formatCents(spent) }),
             el('div', { class: 'cat-tile-of num', text: 'из ' + formatCents(limitCents) }),
@@ -3392,7 +3425,7 @@ function buildRecurringForm(existing) {
     err.node,
     el('div', { class: 'form-grid' },
       el('div', { class: 'field span-2' }, el('label', { for: 'recName', text: 'Название' }), nameIn),
-      el('div', { class: 'field' }, el('label', { for: 'recAmount', text: 'Сумма, €' }), amountIn),
+      el('div', { class: 'field' }, el('label', { for: 'recAmount', text: 'Сумма, ' + currencySymbol() }), amountIn),
       el('div', { class: 'field' }, el('label', { for: 'recDay', text: 'День месяца (1–31)' }), dayIn),
       selectControl('recCategory', 'Категория', category, catOpts.length ? catOpts : [{ id: '', label: '— нет категорий —' }], function (v) { category = v; }),
       selectControl('recWallet', 'Кошелёк', walletId, walletOpts.length ? walletOpts : [{ id: '', label: '— нет кошельков —' }], function (v) { walletId = v; }),
@@ -3482,6 +3515,33 @@ function screenSettings() {
     el('p', { class: 'about-note', text: '«Системная» следует настройке телефона или компьютера.' })
   ));
 
+  /* Валюта */
+  const rateRub = el('input', { type: 'text', class: 'input', inputmode: 'decimal', autocomplete: 'off', value: String(state.settings.rates.RUB).replace('.', ','), 'aria-label': 'Курс рубля за один евро' });
+  const rateUsd = el('input', { type: 'text', class: 'input', inputmode: 'decimal', autocomplete: 'off', value: String(state.settings.rates.USD).replace('.', ','), 'aria-label': 'Курс доллара за один евро' });
+  const saveRates = function () {
+    const rub = parseFloat(rateRub.value.trim().replace(',', '.'));
+    const usd = parseFloat(rateUsd.value.trim().replace(',', '.'));
+    if (!(rub > 0) || !(usd > 0)) { showToast('Курс должен быть больше нуля'); return; }
+    mutate(function () { state.settings.rates = { RUB: rub, USD: usd }; }, { toast: 'Курсы сохранены' });
+  };
+  nodes.push(el('div', { class: 'card settings-card' },
+    el('h3', { text: 'Валюта' }),
+    el('div', { class: 'field' }, el('span', { class: 'field-label', text: 'Показывать суммы в валюте' }),
+      el('div', { class: 'seg' }, Object.keys(CURRENCIES).map(function (code) {
+        return el('button', {
+          type: 'button', class: 'chip', 'aria-pressed': currencyCode() === code ? 'true' : 'false',
+          on: { click: function () { if (currencyCode() !== code) mutate(function () { state.settings.currency = code; }, { toast: 'Валюта: ' + CURRENCIES[code].label }); } }
+        }, CURRENCIES[code].symbol + ' ' + CURRENCIES[code].label);
+      }))
+    ),
+    el('div', { class: 'form-grid', style: { marginTop: '16px' } },
+      el('div', { class: 'field' }, el('label', { text: '1 € = ₽' }), rateRub),
+      el('div', { class: 'field' }, el('label', { text: '1 € = $' }), rateUsd)
+    ),
+    el('button', { type: 'button', class: 'btn btn-primary btn-block', style: { marginTop: '16px' }, on: { click: saveRates } }, 'Сохранить курсы'),
+    el('p', { class: 'about-note', text: 'Суммы внутри хранятся в евро и пересчитываются по этим курсам. Вводите курс вручную и обновляйте, когда он заметно меняется. Новые операции в рублях или долларах тоже пересчитаются в евро по текущему курсу.' })
+  ));
+
   /* Данные */
   const counts = state.wallets.length + state.operations.length + state.planned.length + state.recurring.length + state.envelopes.length + state.debts.length + state.categories.length;
   nodes.push(el('div', { class: 'card settings-card' },
@@ -3540,7 +3600,8 @@ function renderAll() {
 function makeSheet(title, bodyNode, footNode, extraClass) {
   return el('div', { class: 'sheet' + (extraClass ? ' ' + extraClass : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, sheetHead(title), bodyNode, footNode);
 }
-function centsToInput(cents) {
+function centsToInput(baseCents) {
+  const cents = toDisplayCents(baseCents);
   const abs = Math.abs(cents);
   return (cents < 0 ? '-' : '') + Math.floor(abs / 100) + ',' + String(abs % 100).padStart(2, '0');
 }
@@ -3654,7 +3715,7 @@ function openWalletForm(walletId) {
       el('div', { class: 'field' }, el('label', { for: 'walletOwner', text: 'Владелец' }), el('div', { class: 'select-wrap' }, ownerSel)),
       el('div', { class: 'field' }, el('span', { class: 'field-label', text: 'Тип кошелька' }), el('div', { class: 'chips' }, kindChips)),
       el('div', { class: 'field' }, el('span', { class: 'field-label', text: 'Иконка' }), el('div', { class: 'icon-grid' }, iconButtons)),
-      el('div', { class: 'field' }, el('label', { for: 'walletInitial', text: 'Начальный баланс, €' }), initialInput),
+      el('div', { class: 'field' }, el('label', { for: 'walletInitial', text: 'Начальный баланс, ' + currencySymbol() }), initialInput),
       el('p', { class: 'form-hint', text: existing ? 'Изменение начального баланса пересчитает текущий остаток. История операций сохранится.' : 'Начальный баланс — это деньги, которые уже есть на кошельке. Он не считается доходом и не попадает в сводку доходов.' })
     );
     const foot = el('div', { class: 'sheet-foot' },
@@ -3767,7 +3828,7 @@ function openReconcile(id) {
         el('div', { class: 'b-label', text: 'Расчётный остаток по операциям' }),
         el('div', { class: 'b-value num', text: formatCents(expected) })
       ),
-      el('div', { class: 'field' }, el('label', { text: 'Фактический остаток, €' }), input),
+      el('div', { class: 'field' }, el('label', { text: 'Фактический остаток, ' + currencySymbol() }), input),
       el('p', { class: 'form-hint', text: 'Введите сумму, которая реально есть на кошельке. Если она отличается от расчётной, приложение создаст отдельную корректировку баланса с понятным описанием. Корректировка не считается доходом или расходом.' }),
       diffBox,
       err.node
@@ -3890,7 +3951,8 @@ function newDraft(o) {
   let personId = state.meta.lastPersonId || 'p1';
   if (MEMBER_IDS.indexOf(personId) < 0) personId = 'p1';
   let category;
-  if (type === 'income') category = defaultCategoryId('income');
+  if ((type === 'expense' || type === 'income') && opts.category && activeCategoriesFor(type).some(function (c) { return c.id === opts.category; })) category = opts.category;
+  else if (type === 'income') category = defaultCategoryId('income');
   else if (type === 'refund') category = 'pfand';
   else category = activeCategoriesFor('expense').some(function (c) { return c.id === state.meta.lastExpenseCategory; }) ? state.meta.lastExpenseCategory : defaultCategoryId('expense');
   const other = active.find(function (w) { return w.id !== walletId; });
@@ -3958,7 +4020,7 @@ function buildOpSheet(d) {
   if (d.error) err.show(d.error);
 
   const amountValue = el('span', { class: 'amount-value', text: formatKeypad(d.amountStr) });
-  const amountCur = el('span', { class: 'amount-cur', text: '€' });
+  const amountCur = el('span', { class: 'amount-cur', text: currencySymbol() });
 
   function setError(msg) {
     d.error = msg;
@@ -4326,7 +4388,7 @@ function buildPlanForm(existing) {
   const dateIn = el('input', { type: 'date', class: 'input', id: 'planDate', value: existing ? existing.date : todayISO() });
   const fields = [
     el('div', { class: 'field span-2' }, el('label', { for: 'planTitle', text: 'Название' }), titleIn),
-    el('div', { class: 'field' }, el('label', { for: 'planAmount', text: 'Сумма, €' }), amountIn),
+    el('div', { class: 'field' }, el('label', { for: 'planAmount', text: 'Сумма, ' + currencySymbol() }), amountIn),
     el('div', { class: 'field' }, el('label', { for: 'planDate', text: 'Дата' }), dateIn),
     selectControl('planCategory', 'Категория', category, planCatOpts, function (v) { category = v; }),
     selectControl('planWallet', 'Кошелёк', walletId, walletOpts.length ? walletOpts : [{ id: '', label: '— нет кошельков —' }], function (v) { walletId = v; }),
@@ -4463,7 +4525,7 @@ function buildEnvelopeForm(owner, existing) {
   const form = el('form', { class: 'sheet-body form-stack', id: 'envelopeForm', on: { submit: function (e) { e.preventDefault(); save(); } } },
     err.node,
     el('p', { class: 'form-hint', text: 'Конверт «' + memberName(owner) + '» на цикл ' + cycleTitle(cycle) + '. Потрачено по категории «Личное»: ' + formatCents(spent) + '.' }),
-    el('div', { class: 'field' }, el('label', { for: 'envAmount', text: 'Сумма на цикл, €' }), amountIn),
+    el('div', { class: 'field' }, el('label', { for: 'envAmount', text: 'Сумма на цикл, ' + currencySymbol() }), amountIn),
     el('p', { class: 'form-hint', text: 'Остаток конверта (сумма на цикл минус личные траты) вычитается из свободных денег и уменьшает сумму «можно в день». Деньги на кошельках конверт не меняет.' })
   );
 
