@@ -557,7 +557,7 @@ body.sheet-open #toasts { bottom: auto; top: calc(16px + env(safe-area-inset-top
 'use strict';
 /* ======================= Константы и значки ======================= */
 const APP_ID = 'family-budget';
-const APP_VERSION = '1.0.5';
+const APP_VERSION = '1.0.6';
 const VERSION = 1;
 const STORAGE_KEY = 'family-budget:v1';
 
@@ -1034,9 +1034,9 @@ function defaultMembers() { return [{ id: 'p1', name: 'Участник 1' }, { 
 function defaultWallets() {
   const createdAt = '1970-01-01T00:00:00.000Z';
   return [
-    { id: 'w_card_p1', name: 'Моя карта', icon: 'card', kind: 'card', initialCents: 0, owner: 'p1', archived: false, archivedAt: null },
-    { id: 'w_card_p2', name: 'Карта жены', icon: 'card', kind: 'card', initialCents: 0, owner: 'p2', archived: false, archivedAt: null },
-    { id: 'w_cash', name: 'Наличные', icon: 'cash', kind: 'cash', initialCents: 0, owner: 'family', archived: false, archivedAt: null }
+    { id: 'w_card_p1', name: 'Моя карта', icon: 'card', kind: 'card', initialCents: 0, owner: 'p1', accountId: 'shared', archived: false, archivedAt: null },
+    { id: 'w_card_p2', name: 'Карта жены', icon: 'card', kind: 'card', initialCents: 0, owner: 'p2', accountId: 'shared', archived: false, archivedAt: null },
+    { id: 'w_cash', name: 'Наличные', icon: 'cash', kind: 'cash', initialCents: 0, owner: 'family', accountId: null, archived: false, archivedAt: null }
   ];
 }
 function defaultEnvelopes() {
@@ -1192,7 +1192,10 @@ function normWalletRecord(w) {
   if (!archived) archivedAt = null;
   const owner = w.owner == null ? 'family' : w.owner;
   if (['family', 'p1', 'p2'].indexOf(owner) < 0) return { error: 'владелец должен быть family, p1 или p2' };
-  return { value: { id: w.id, name: w.name.trim(), icon: w.icon, kind: kind, initialCents: w.initialCents, owner: owner, archived: archived, archivedAt: archivedAt } };
+  let accountId = w.accountId;
+  if (accountId === undefined) accountId = (w.id === 'w_card_p1' || w.id === 'w_card_p2') ? 'shared' : null;
+  if (accountId !== null && accountId !== 'shared') return { error: 'счёт должен быть общим (shared) или отдельным (null)' };
+  return { value: { id: w.id, name: w.name.trim(), icon: w.icon, kind: kind, initialCents: w.initialCents, owner: owner, accountId: accountId, archived: archived, archivedAt: archivedAt } };
 }
 
 function normOperationRecord(o) {
@@ -1542,7 +1545,24 @@ function computeBalances(st) {
       if (to !== undefined) map.set(op.toWalletId, to + op.amountCents);
     }
   }
+  const shared = st.wallets.filter(function (w) { return w.accountId === 'shared'; });
+  if (shared.length > 1) {
+    let group = shared[0].initialCents;
+    for (const w of shared) group += (map.get(w.id) || 0) - w.initialCents;
+    for (const w of shared) map.set(w.id, group);
+  }
   return map;
+}
+function totalOfWallets(wallets, balances) {
+  let total = 0, sharedCounted = false;
+  for (const w of wallets) {
+    if (w.accountId === 'shared') {
+      if (sharedCounted) continue;
+      sharedCounted = true;
+    }
+    total += balances.get(w.id) || 0;
+  }
+  return total;
 }
 function opsInRange(ops, range) { return ops.filter(op => inRange(op.date, range)); }
 function summarize(ops) {
@@ -1690,8 +1710,7 @@ function computeCycleStats(st, dateISO) {
   const cycle = currentCycle(today);
   const balances = computeBalances(st);
   const cashOn = !!(st.settings && st.settings.cashEnabled);
-  const totalBalance = st.wallets.filter(function (w) { return !w.archived && (cashOn || w.kind !== 'cash'); })
-    .reduce(function (s, w) { return s + (balances.get(w.id) || 0); }, 0);
+  const totalBalance = totalOfWallets(st.wallets.filter(function (w) { return !w.archived && (cashOn || w.kind !== 'cash'); }), balances);
   let expense = 0, refund = 0, spentToday = 0;
   for (const op of st.operations) {
     if (!inRange(op.date, cycle)) continue;
@@ -2316,6 +2335,10 @@ function goalCard(balances) {
 }
 function openGoalSheet() {
   openSheet(function () {
+    const accountSel = el('select', { class: 'select', id: 'walletAccount', on: { change: function (e) { d.accountId = e.target.value === 'shared' ? 'shared' : null; } } },
+      el('option', { value: '', selected: !d.accountId }, 'Отдельный счёт'),
+      el('option', { value: 'shared', selected: d.accountId === 'shared' }, 'Общий семейный счёт')
+    );
     const err = errorNode();
     const saved = (state.settings && state.settings.savingsGoalCents) || 0;
     const amountIn = el('input', { type: 'text', class: 'input', id: 'goalAmount', inputmode: 'decimal', autocomplete: 'off', placeholder: '0,00', value: saved > 0 ? centsToInput(saved) : '' });
@@ -2850,7 +2873,7 @@ function screenWallets() {
   const balances = computeBalances(state);
   const act = activeWallets();
   const arch = archivedWallets();
-  const total = act.reduce(function (s, w) { return s + (balances.get(w.id) || 0); }, 0);
+  const total = totalOfWallets(act, balances);
   const nodes = [];
   nodes.push(screenHeader('Кошельки'));
   nodes.push(el('div', { class: 'stat accent' },
@@ -2867,7 +2890,7 @@ function screenWallets() {
         el('span', { class: 'wallet-icon' }, icon(w.icon, 22)),
         el('div', { class: 'w-main' },
           el('div', { class: 'w-name', text: w.name }),
-          el('div', { class: 'w-sub', text: kindLabel(w.kind) + ' · ' + ownerName(w.owner) })
+          el('div', { class: 'w-sub', text: kindLabel(w.kind) + ' · ' + ownerName(w.owner) + (w.accountId === 'shared' ? ' · общий счёт' : '') })
         ),
         el('span', { class: 'w-balance num', text: formatCents(bal) })
       );
@@ -3691,6 +3714,7 @@ function openWalletForm(walletId) {
     kind: existing ? existing.kind : 'card',
     icon: existing ? existing.icon : 'card',
     owner: existing ? (existing.owner || 'family') : 'family',
+    accountId: existing ? (existing.accountId || null) : null,
     initialStr: existing ? centsToInput(existing.initialCents) : '0,00'
   };
   openSheet(function () {
@@ -3744,13 +3768,13 @@ function openWalletForm(walletId) {
         mutate(function () {
           const w = walletById(walletId);
           if (!w) throw new Error('кошелёк не найден');
-          w.name = name; w.kind = d.kind; w.icon = d.icon; w.owner = d.owner; w.initialCents = cents;
+          w.name = name; w.kind = d.kind; w.icon = d.icon; w.owner = d.owner; w.accountId = d.accountId; w.initialCents = cents;
           sanitizeMeta(state);
         }, { toast: 'Кошелёк сохранён' });
       } else {
         mutate(function () {
           const id = newId('w', state.wallets);
-          state.wallets.push({ id: id, name: name, icon: d.icon, kind: d.kind, initialCents: cents, owner: d.owner, archived: false, archivedAt: null });
+          state.wallets.push({ id: id, name: name, icon: d.icon, kind: d.kind, initialCents: cents, owner: d.owner, accountId: d.accountId, archived: false, archivedAt: null });
           state.meta.lastWalletId = id;
           sanitizeMeta(state);
         }, { toast: 'Кошелёк добавлен' });
@@ -3761,6 +3785,8 @@ function openWalletForm(walletId) {
       err.node,
       el('div', { class: 'field' }, el('label', { for: 'walletName', text: 'Название' }), nameInput),
       el('div', { class: 'field' }, el('label', { for: 'walletOwner', text: 'Владелец' }), el('div', { class: 'select-wrap' }, ownerSel)),
+      el('div', { class: 'field' }, el('label', { for: 'walletAccount', text: 'Счёт' }), el('div', { class: 'select-wrap' }, accountSel)),
+      el('p', { class: 'form-hint', text: '«Общий семейный счёт»: две карты показывают один и тот же остаток, а в «Всего осталось» он считается один раз. Начальный баланс у таких карт должен быть 0, деньги вносятся доходом один раз.' }),
       el('div', { class: 'field' }, el('span', { class: 'field-label', text: 'Тип кошелька' }), el('div', { class: 'chips' }, kindChips)),
       el('div', { class: 'field' }, el('span', { class: 'field-label', text: 'Иконка' }), el('div', { class: 'icon-grid' }, iconButtons)),
       el('div', { class: 'field' }, el('label', { for: 'walletInitial', text: 'Начальный баланс, ' + currencySymbol() }), initialInput),
