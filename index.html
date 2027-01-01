@@ -272,7 +272,10 @@ input[type="date"].input { padding: 0 8px 0 16px; }
 .nav-item.active .nav-name { max-width: 96px; opacity: 1; }
 .nav-item:active { transform: scale(.94); background: var(--surface-2); }
 .nav-item.active:active { background: var(--accent); }
-.nav-add { flex: 1 1 0; min-width: 44px; height: 52px; min-height: 52px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: transparent; color: var(--ink); opacity: .82; box-shadow: none; transition: transform 180ms ease, background-color 220ms ease, opacity 220ms ease; }
+.nav-add { flex: 1 1 0; min-width: 44px; height: 52px; min-height: 52px; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 999px; background: transparent; color: var(--ink); opacity: .82; box-shadow: none; transition: flex-grow 280ms cubic-bezier(.22,.61,.36,1), transform 180ms ease, background-color 280ms cubic-bezier(.22,.61,.36,1), color 280ms cubic-bezier(.22,.61,.36,1), opacity 280ms cubic-bezier(.22,.61,.36,1); }
+body.op-sheet-open .nav-item.active { flex-grow: 1; background: transparent; color: var(--ink); opacity: .74; box-shadow: none; }
+body.op-sheet-open .nav-item.active .nav-name { max-width: 0; opacity: 0; }
+body.op-sheet-open .nav-add { flex-grow: 2.4; background: var(--accent); color: var(--accent-ink); opacity: 1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); }
 .nav-add:active { opacity: 1; transform: scale(.94); background: var(--surface-2); }
 
 /* Шторки */
@@ -557,7 +560,7 @@ body.sheet-open #toasts { bottom: auto; top: calc(16px + env(safe-area-inset-top
 'use strict';
 /* ======================= Константы и значки ======================= */
 const APP_ID = 'family-budget';
-const APP_VERSION = '1.0.6';
+const APP_VERSION = '1.0.7';
 const VERSION = 1;
 const STORAGE_KEY = 'family-budget:v1';
 
